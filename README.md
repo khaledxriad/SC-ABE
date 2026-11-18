@@ -1,4 +1,4 @@
-# SC-ABE: reference implementation and experiments
+# SC-ABE: Compact lattice-based attribute-based encryption for cohort access control in federated cyber-physical systems
 
 Code repository associated with the article
 
