@@ -45,8 +45,8 @@ check("canonical cover equals independent bottom-up cover (15000 random interval
 for b, d in [(2, 6), (3, 4)]:
     L = b ** d
     tot = sum(len(cover_bottom_up(a, c, b, d)) for a in range(L) for c in range(a, L)); n = L * (L + 1) // 2
-    check(f"worst-case bound 2(b-1)d holds for b={b}, d={d}",
-          max(len(cover_bottom_up(a, c, b, d)) for a in range(L) for c in range(a, L)) <= max(1, 2 * (b - 1) * d), f"mean {tot / n:.2f}")
+    worst = max(len(cover_bottom_up(a, c, b, d)) for a in range(L) for c in range(a, L) if (a, c) != (0, L - 1))
+    check(f"tight worst-case bound 2(b-1)d-b is attained for b={b}, d={d}", worst == 2 * (b - 1) * d - b, f"worst {worst}, mean {tot / n:.2f}")
 
 # (2) size model from first principles
 KAPPA = 128
@@ -71,7 +71,7 @@ cs = R["cover_stats"]; r1 = cs["b2"]["rows"][0]
 check("single interval, b=2, l=2^20: mean cover below bound 40", r1["mean"] < 40 and r1["mx"] <= 40, f'mean {r1["mean"]:.1f}, max {r1["mx"]}')
 for key in ("b2", "b4", "b16"):
     rows = cs[key]["rows"]
-    check(f"{key}: every observed maximum respects 2(b-1)d r", all(r["mx"] <= r["bound"] for r in rows))
+    check(f"{key}: every observed maximum respects 2(b-1)d r", all(r["mx"] <= r["bound"] for r in rows))  # loose bound; the tight one is checked above
     check(f"{key}: cover size increases with r", all(rows[i]["mean"] < rows[i + 1]["mean"] for i in range(len(rows) - 1)))
 check("arity factor ~ (b-1)/log2(b)", abs(cs["b4"]["rows"][0]["mean"] / r1["mean"] - 1.5) < 0.2 and abs(cs["b16"]["rows"][0]["mean"] / r1["mean"] - 15 / 4) < 0.5)
 iv = {r["d"]: r for r in R["interval_vs_L"]}
