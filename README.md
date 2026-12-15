@@ -6,7 +6,7 @@ Code repository associated with the article
 > Khaled Riad, Computer Science Department, College of Computer Sciences & Information Technology,
 > King Faisal University, Al-Ahsa, Saudi Arabia (kriad@kfu.edu.sa).
 
-Archived release: <https://doi.org/10.5281/zenodo.23836545>
+Archive (all versions): <https://doi.org/10.5281/zenodo.23836544>
 
 > **Security warning.** `src/scabe/ibe.py` is a *tag-based dual-Regev stand-in* used for functional tests and
 > per-node timing. It is **not** adaptively secure, uses a non-cryptographic random generator and a
@@ -172,7 +172,7 @@ If you use this code, please cite the article and the archived software release 
   title   = {{SC-ABE}: reference implementation, experiments},
   version = {1.1.0},
   year    = {2026},
-  doi     = {10.5281/zenodo.23836545},
+  doi     = {10.5281/zenodo.23836544},
   url     = {https://github.com/khaledxriad/SC-ABE}
 }
 ```
